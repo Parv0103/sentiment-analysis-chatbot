@@ -38,7 +38,7 @@ def get_sentiment(text):
     else:
         return "😐 Neutral"
 
-# ---------------- Sidebar with Theme Toggle ----------------
+# ---------------- Sidebar ----------------
 with st.sidebar:
     st.title("⚙️ Settings")
     dark_mode = st.toggle("🌙 Dark Mode", value=True)
@@ -46,7 +46,7 @@ with st.sidebar:
     st.divider()
     st.title("📤 Export")
     if "history" in st.session_state and st.session_state.history:
-        # Export as JSON
+       
         chat_json = json.dumps(
             [{"role": r, "message": m, "sentiment": s} for r, m, s in st.session_state.history],
             indent=2, ensure_ascii=False
@@ -59,7 +59,7 @@ with st.sidebar:
             mime="application/json",
         )
 
-        # Export as TXT
+       
         chat_txt = "\n".join(
             f"{r}: {m} {f'[{s}]' if s else ''}" for r, m, s in st.session_state.history
         ).encode("utf-8")
@@ -93,7 +93,7 @@ with st.sidebar:
         st.session_state.history = []
         st.rerun()
 
-# ---------------- Theme CSS ----------------
+# ---------------- CSS ----------------
 if dark_mode:
     st.markdown("""
     <style>
@@ -209,7 +209,7 @@ for role, message, sentiment in st.session_state.history:
     else:
         st.markdown(f'<div class="bot-message">{message}</div>', unsafe_allow_html=True)
 
-# ---------------- Chat Input ----------------
+# ---------------- Input ----------------
 user_input = st.chat_input("💬 Type your message here...")
 
 if user_input:
@@ -222,3 +222,4 @@ if user_input:
         st.session_state.history.append(("Bot", response, None))
         
         st.rerun()
+
